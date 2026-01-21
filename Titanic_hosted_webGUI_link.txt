@@ -2,5 +2,5 @@ Name: Ekundayo Prosper
 Matric Number: 23CG034062
 Machine Learning Algorithm Used: Random Forest Classifier
 Model persistence method used: Joblib
-Live URL of the hosted application: [Link from Render]
-GitHub repository link: [Link to your GitHub Repo]
+Live URL of the hosted application: https://titanic-survival-prediction-2cf3.onrender.com/
+GitHub repository link:https://github.com/Rexien/Titanic_Project_EkundayoProsper_23CG034062
