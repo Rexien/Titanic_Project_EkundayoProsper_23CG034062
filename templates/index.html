@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Survival Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background">
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    
+    <div class="container">
+        <h1>Titanic Survival Predictor</h1>
+        <p class="subtitle">Enter passenger details to predict their fate.</p>
+
+        <form action="/" method="POST">
+            <div class="form-group">
+                <label for="pclass">Passenger Class (Pclass)</label>
+                <select name="pclass" id="pclass" required>
+                    <option value="" disabled selected>Select Class</option>
+                    <option value="1">1st Class (Upper)</option>
+                    <option value="2">2nd Class (Middle)</option>
+                    <option value="3">3rd Class (Lower)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Sex</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="sex" value="1" required> Male
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="sex" value="0" required> Female
+                    </label>
+                </div>
+                <small style="color: rgba(255,255,255,0.7); font-size: 0.8em;">(Encoded: Male=1, Female=0)</small>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" step="0.5" name="age" id="age" placeholder="e.g. 29" required>
+            </div>
+
+            <div class="form-group">
+                <label for="sibsp">Siblings/Spouses Aboard (SibSp) - <i>Optional/Not used in Model</i></label>
+                <input type="number" name="sibsp" id="sibsp" placeholder="0" disabled title="Not selected for this model">
+            </div>
+
+            <div class="form-group">
+                <label for="fare">Fare ($)</label>
+                <input type="number" step="0.01" name="fare" id="fare" placeholder="e.g. 50.00" required>
+            </div>
+
+            <div class="form-group">
+                <label for="embarked">Port of Embarkation</label>
+                <select name="embarked" id="embarked" required>
+                    <option value="" disabled selected>Select Port</option>
+                    <option value="0">Cherbourg (C) -> 0</option>
+                    <option value="1">Queenstown (Q) -> 1</option>
+                    <option value="2">Southampton (S) -> 2</option>
+                </select>
+                <small style="color: rgba(255,255,255,0.7); font-size: 0.8em;">(Encoded: C=0, Q=1, S=2)</small>
+            </div>
+
+            <button type="submit" class="submit-btn">Predict Survival</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result {{ survival_status }}">
+            <h2>{{ prediction_text }}</h2>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

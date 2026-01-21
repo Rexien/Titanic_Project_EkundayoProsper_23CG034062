@@ -1,0 +1,6 @@
+Name: Ekundayo Prosper 
+Matric Number: 23CG034062
+Machine Learning Algorithm Used: Random Forest Classifier
+Model persistence method used: Joblib
+Live URL of the hosted application: [Link from Render]
+GitHub repository link: [Link to your GitHub Repo]
